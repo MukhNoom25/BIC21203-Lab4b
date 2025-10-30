@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 4b - Q2</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <h1>Book Details</h1>
+    <p>Please check the browser's console (Inspect -> Console) to see the output.</p>
+
+    <script>
+        $(document).ready(function() {
+            // Use $.getJSON to fetch the books.json file
+            $.getJSON("books.json", function(data) {
+                
+                // (a) The title of the first book [cite: 67]
+                console.log("Title of the first book:", data[0].title);
+
+                // (b) The author of the second book [cite: 68]
+                console.log("Author of the second book:", data[1].author);
+
+                // (c) The genres of all books [cite: 69]
+                console.log("--- Genres of all books ---");
+                data.forEach(function(book) {
+                    // .join() formats the array nicely
+                    console.log(book.title + ": " + book.genres.join(", "));
+                });
+
+            })
+            .fail(function() {
+                console.error("Error: Could not load books.json. Make sure the file is in the same directory.");
+            });
+        });
+    </script>
+</body>
+</html>
